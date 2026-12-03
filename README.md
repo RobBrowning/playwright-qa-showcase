@@ -72,12 +72,12 @@ Base URLs default to the public demo apps. Override with `UI_BASE_URL` / `API_BA
 ```
 src/
   pages/      Page Object Model for SauceDemo
-  api/        Typed Restful-Booker client + test data builder
+  api/        Typed Restful-Booker client, test data builder and response contracts (JSON Schema)
   fixtures/   Custom Playwright fixtures (pages, logged-in state, API client)
   data/       Public demo accounts and customer data
 tests/
   ui/         Login, inventory, checkout
-  api/        Booking lifecycle
+  api/        Booking lifecycle, response contracts and the contract gate
 docs/
   test-strategy.md
   adr/
@@ -105,7 +105,7 @@ docs/
 - [x] Ruleset on main to match the Cypress twin: required checks, resolved threads, squash only
 - [ ] Visual comparison for `visual_user` behaviour
 - [x] Accessibility checks with axe-core: login, inventory and checkout, serious and critical only, same titles as the Cypress twin (ADR 0005)
-- [ ] Contract-style schema validation on API responses
+- [x] Contract tests: JSON Schema validation of API responses, with gate tests proving the check can fail (ADR 0007)
 - [ ] AI verifier: a locally run agent that independently re-checks failures before they are reported
 
 ## About

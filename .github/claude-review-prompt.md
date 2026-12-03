@@ -21,6 +21,7 @@ You are reviewing a pull request in playwright-qa-showcase, a Playwright + TypeS
 - No new `test.skip` or `test.fixme` without a written reason in the test and the PR.
 - No hard-coded secrets, credentials or `.env` content.
 - No tests for the demo app's seeded defects (`problem_user`, `error_user`).
+- No loosened API contracts: `additionalProperties` set to true or removed, a required field dropped, or a type widened in `src/api/schemas.ts` without the matching API change named in the PR (ADR 0007).
 
 **Playwright Test Agents (Blocker)**
 - A change produced by the planner, generator or healer (see ADR 0003) is a draft. The healer may fix locators and timing only.
