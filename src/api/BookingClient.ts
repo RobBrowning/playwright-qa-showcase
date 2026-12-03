@@ -26,11 +26,16 @@ export interface CreatedBooking {
 export class BookingClient {
   constructor(private readonly request: APIRequestContext) {}
 
-  async authToken(): Promise<string> {
+  /** Raw POST /auth response, for tests that check its status or shape. */
+  authResponse() {
     // Restful-Booker documents these as its public demo admin credentials.
-    const res = await this.request.post('/auth', {
+    return this.request.post('/auth', {
       data: { username: 'admin', password: 'password123' },
     });
+  }
+
+  async authToken(): Promise<string> {
+    const res = await this.authResponse();
     expect(res.ok()).toBeTruthy();
     const body = (await res.json()) as { token?: string };
     expect(body.token, 'auth should return a token').toBeTruthy();
