@@ -12,10 +12,10 @@ import {
 // response's fields and types against the API docs by eye. Shape only: values are
 // covered by booking.spec.ts (ADR 0007).
 test.describe('Booking API contract', () => {
-  test('create booking response matches the contract @smoke', async ({ request }) => {
-    const res = await request.post('/booking', { data: buildBooking() });
-    expect(res.status()).toBe(200);
-    expect(contractErrors(createdBookingSchema, await res.json())).toEqual([]);
+  test('create booking response matches the contract @smoke', async ({ bookings }) => {
+    // create() asserts the 200 and returns the response body unchanged.
+    const created = await bookings.create(buildBooking());
+    expect(contractErrors(createdBookingSchema, created)).toEqual([]);
   });
 
   test('get booking response matches the contract', async ({ bookings }) => {
@@ -43,9 +43,8 @@ test.describe('Booking API contract', () => {
     expect(contractErrors(bookingIdListSchema, body)).toEqual([]);
   });
 
-  test('auth response matches the contract', async ({ request }) => {
-    // Restful-Booker documents these as its public demo admin credentials.
-    const res = await request.post('/auth', { data: { username: 'admin', password: 'password123' } });
+  test('auth response matches the contract', async ({ bookings }) => {
+    const res = await bookings.authResponse();
     expect(res.ok()).toBeTruthy();
     expect(contractErrors(authTokenSchema, await res.json())).toEqual([]);
   });
