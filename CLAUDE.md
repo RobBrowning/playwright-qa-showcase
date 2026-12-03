@@ -22,6 +22,7 @@ Never use an em dash or en dash in any file. Use a colon, comma or full stop ins
 - New tests must name the manual check they replace. If none, propose adding it to the "not automated" table in `docs/test-strategy.md` instead.
 - Third-party quirks get asserted and commented, never "fixed" in the test.
 - Record any structural decision as a new ADR in `docs/adr/`.
+- A new API endpoint under test gets a JSON Schema in `src/api/schemas.ts`, typed with `JSONSchemaType`, and a contract test (ADR 0007). Keep `additionalProperties: false`; when the API adds a field, add it to the schema rather than loosening it.
 
 ## Playwright agents
 
