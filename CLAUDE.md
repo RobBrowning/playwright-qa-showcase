@@ -12,6 +12,7 @@ Never use an em dash or en dash in any file. Use a colon, comma or full stop ins
 
 - `npm run typecheck`: must pass before any commit
 - `npm test`, `npm run test:smoke`, `npm run test:api`, `npm run test:a11y`
+- `npm run test:visual`, `npm run test:visual:update`: visual comparison, Docker only (ADR 0008)
 - `npm run test:list`: proves selection without running
 
 ## Conventions
@@ -22,6 +23,7 @@ Never use an em dash or en dash in any file. Use a colon, comma or full stop ins
 - New tests must name the manual check they replace. If none, propose adding it to the "not automated" table in `docs/test-strategy.md` instead.
 - Third-party quirks get asserted and commented, never "fixed" in the test.
 - Record any structural decision as a new ADR in `docs/adr/`.
+- Visual baselines are made only with `npm run test:visual:update`, inside the Playwright image (ADR 0008). Never commit a `*-darwin.png` baseline, never add `maxDiffPixels`, `maxDiffPixelRatio` or `threshold` to get green, and say in the PR what changed on the page when a baseline changes.
 - A new API endpoint under test gets a JSON Schema in `src/api/schemas.ts`, typed with `JSONSchemaType`, and a contract test (ADR 0007). Keep `additionalProperties: false`; when the API adds a field, add it to the schema rather than loosening it.
 
 ## Playwright agents

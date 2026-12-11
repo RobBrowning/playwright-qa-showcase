@@ -62,6 +62,8 @@ npm run test:smoke    # @smoke subset only
 npm run test:web      # desktop web UI project only
 npm run test:api      # API project only
 npm run test:a11y     # axe accessibility gate (desktop web)
+npm run test:visual   # visual comparison, in Docker (ADR 0008)
+npm run test:visual:update  # regenerate baselines, in Docker
 npm run report        # open the last HTML report
 ```
 
@@ -103,7 +105,7 @@ docs/
 - [x] AI PR reviewer: QA-focused Claude review on every PR, including agent changes (ADR 0004)
 - [x] Generator follows house conventions: reuse page objects, consolidate before review, reviewer Blockers for leftovers (ADR 0006)
 - [x] Ruleset on main to match the Cypress twin: required checks, resolved threads, squash only
-- [ ] Visual comparison for `visual_user` behaviour
+- [x] Visual comparison: screenshot baselines for inventory, product detail and cart, made and checked in the official Playwright Docker image so the Mac and CI match, with a gate proving `visual_user` fails (ADR 0008)
 - [x] Accessibility checks with axe-core: login, inventory and checkout, serious and critical only, same titles as the Cypress twin (ADR 0005)
 - [x] Contract tests: JSON Schema validation of API responses, with gate tests proving the check can fail (ADR 0007)
 - [ ] AI verifier: a locally run agent that independently re-checks failures before they are reported

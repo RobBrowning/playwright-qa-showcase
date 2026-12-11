@@ -51,3 +51,32 @@ jobs:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report/
           retention-days: 14
+
+  visual:
+    needs: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Same image as scripts/visual-docker.sh, so CI compares the pixels the Mac rendered (ADR 0008).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
+    env:
+      PW_VISUAL: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image tag matches the pinned Playwright version
+        run: |
+          pinned="$(node -p "require('./package.json').devDependencies['@playwright/test']")"
+          grep -q "image: mcr.microsoft.com/playwright:v${pinned}-noble" .github/workflows/playwright.yml \
+            || { echo "::error::Update the visual job image to v${pinned}-noble"; exit 1; }
+      - run: npm ci
+      - name: Run visual
+        run: npx playwright test --project=visual
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-visual
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
