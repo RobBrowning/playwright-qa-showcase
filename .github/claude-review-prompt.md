@@ -21,6 +21,8 @@ You are reviewing a pull request in playwright-qa-showcase, a Playwright + TypeS
 - No new `test.skip` or `test.fixme` without a written reason in the test and the PR.
 - No hard-coded secrets, credentials or `.env` content.
 - No tests for the demo app's seeded defects (`problem_user`, `error_user`).
+- No visual baselines made outside Docker: a `*-darwin.png` (or any non `-linux`) file under `tests/visual/` is a **Blocker** (ADR 0008).
+- No loosened visual comparison: `maxDiffPixels`, `maxDiffPixelRatio` or `threshold` added or raised, or a new `mask` covering more than content that changes between runs, is a **Blocker**. A changed baseline PNG with no explanation in the PR of what changed on the page is a **Major**.
 - No loosened API contracts: `additionalProperties` set to true or removed, a required field dropped, or a type widened in `src/api/schemas.ts` without the matching API change named in the PR (ADR 0007).
 
 **Playwright Test Agents (Blocker)**

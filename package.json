@@ -13,6 +13,8 @@
     "test:web": "playwright test --project=ui-chromium",
     "test:api": "playwright test --project=api",
     "test:a11y": "playwright test --project=ui-chromium a11y",
+    "test:visual": "bash scripts/visual-docker.sh",
+    "test:visual:update": "bash scripts/visual-docker.sh --update-snapshots",
     "test:smoke": "playwright test --grep @smoke",
     "test:list": "playwright test --list",
     "typecheck": "tsc --noEmit",

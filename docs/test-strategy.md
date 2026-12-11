@@ -18,6 +18,7 @@ Show a realistic, maintainable approach to automating a web app and an API, not 
 | Checkout journey + subtotal maths | Highest business value path | UI (E2E) |
 | Accessibility of login, inventory and checkout | Legal and user risk, and cheap to check automatically for the serious cases | UI (axe) |
 | Burger menu (open and close, All Items, About link, Logout, Reset App State) | Reached from every logged-in page; Logout ends the session and Reset clears shared cart state | UI |
+| Look of inventory, product detail and cart (visual comparison) | Layout, image and styling regressions that functional tests cannot see; `visual_user` proves the check catches them | UI (screenshots, Docker, ADR 0008) |
 | Booking CRUD + filtering | Core API contract | API |
 | Auth enforcement on update | Security-relevant behaviour | API |
 | Response shape of create, get, list and auth (contract) | Catches new, renamed, missing or retyped fields that value checks miss (ADR 0007) | API (JSON Schema) |
@@ -42,6 +43,7 @@ Show a realistic, maintainable approach to automating a web app and an API, not 
 |---|---|
 | `a11y-gate.spec.ts` (2 tests) | Proves the accessibility gate's own rules (moderate findings never fail it, a known issue skips only its own rule) on small local pages. Added here first, in PR #10, after the AI reviewer flagged those rules as untested. The Cypress twin's `checkA11ySerious()` would benefit from the same two checks. |
 | `booking-contract.spec.ts` (5 tests) and `contract-gate.spec.ts` (6 tests) | Contract tests were added here first (ADR 0007). The schemas in `src/api/schemas.ts` are plain JSON Schema, so the Cypress twin could reuse them with Ajv and the same test titles to close the gap. |
+| `visual.spec.ts` (3 tests and a gate) | Visual comparison was added here first (ADR 0008). Cypress has no built-in screenshot comparison, so a twin would need a plugin and its own Docker baselines. |
 | `burger-menu.spec.ts` | The Cypress twin has no burger menu tests yet. Planned and generated here first with the Playwright Test Agents (issue #13, the first run under ADR 0006). The Cypress twin would need the same scenarios, with the same titles, to close the gap. |
 
 ## Test selection
